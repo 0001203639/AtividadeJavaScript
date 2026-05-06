@@ -1,0 +1,9 @@
+<p id="contador">Cliques: 0</p>
+
+<script>
+let count = 0;
+document.addEventListener("click", () => {
+  count++;
+  document.getElementById("contador").innerText = "Cliques: " + count;
+});
+</script>

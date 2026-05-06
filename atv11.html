@@ -1,0 +1,10 @@
+<button id="fugitivo" onmouseover="fugir()">Clique em mim</button>
+
+<script>
+function fugir() {
+  let btn = document.getElementById("fugitivo");
+  btn.style.position = "absolute";
+  btn.style.top = Math.random()*300 + "px";
+  btn.style.left = Math.random()*300 + "px";
+}
+</script>

@@ -1,0 +1,12 @@
+<form onsubmit="mostrar(event)">
+<input id="nome">
+<button>Enviar</button>
+</form>
+<p id="saida"></p>
+
+<script>
+function mostrar(e) {
+  e.preventDefault();
+  saida.innerHTML = "Nome: " + nome.value;
+}
+</script>

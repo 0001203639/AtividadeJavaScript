@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  .carta {
+    width: 60px;
+    height: 60px;
+    background: gray;
+    display: inline-block;
+    margin: 5px;
+    font-size: 30px;
+    text-align: center;
+    line-height: 60px;
+    cursor: pointer;
+  }
+</style>
+</head>
+
+<body>
+
+<div id="jogo"></div>
+
+<script>
+let valores = ["🍎","🍎","🍌","🍌"];
+valores.sort(() => Math.random() - 0.5);
+
+let primeira = null;
+let bloqueio = false;
+
+function criarJogo() {
+  let jogo = document.getElementById("jogo");
+
+  valores.forEach((v, i) => {
+    let div = document.createElement("div");
+    div.className = "carta";
+    div.dataset.valor = v;
+    div.dataset.index = i;
+    div.innerText = "?";
+
+    div.onclick = () => virar(div);
+    jogo.appendChild(div);
+  });
+}
+
+function virar(carta) {
+  if (bloqueio || carta.innerText !== "?") return;
+
+  carta.innerText = carta.dataset.valor;
+
+  if (!primeira) {
+    primeira = carta;
+  } else {
+    if (primeira.dataset.valor === carta.dataset.valor) {
+      primeira = null;
+    } else {
+      bloqueio = true;
+      setTimeout(() => {
+        carta.innerText = "?";
+        primeira.innerText = "?";
+        primeira = null;
+        bloqueio = false;
+      }, 1000);
+    }
+  }
+}
+
+criarJogo();
+</script>
+
+</body>
+</html>

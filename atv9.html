@@ -1,0 +1,14 @@
+<p id="humor">Como você está?</p>
+<button onclick="feliz()">Estou feliz</button>
+<button onclick="triste()">Estou triste</button>
+
+<script>
+function feliz() {
+  document.body.style.backgroundColor = "yellow";
+  document.getElementById("humor").innerText = "Que bom! 😄";
+}
+function triste() {
+  document.body.style.backgroundColor = "gray";
+  document.getElementById("humor").innerText = "Vai ficar tudo bem 😢";
+}
+</script>

@@ -1,0 +1,9 @@
+<button onclick="fonte()">Mudar fonte</button>
+
+<script>
+let fontes = ["Arial","Courier New","Georgia"];
+function fonte() {
+  let f = fontes[Math.floor(Math.random()*fontes.length)];
+  document.body.style.fontFamily = f;
+}
+</script>

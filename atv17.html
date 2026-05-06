@@ -1,0 +1,9 @@
+<button onclick="clarear()">Clarear</button>
+
+<script>
+let brilho = 0;
+function clarear() {
+  brilho += 20;
+  document.body.style.backgroundColor = `rgb(${brilho},${brilho},${brilho})`;
+}
+</script>

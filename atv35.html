@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<button onclick="iniciar()">Iniciar cores</button>
+
+<script>
+let intervalo;
+
+function gerarCor() {
+  let cor = "#" + Math.floor(Math.random() * 16777215)
+    .toString(16)
+    .padStart(6, "0"); // garante 6 dígitos
+  return cor;
+}
+
+function iniciar() {
+  if (intervalo) return;
+
+  intervalo = setInterval(() => {
+    document.body.style.backgroundColor = gerarCor();
+  }, 5000);
+}
+</script>
+
+</body>
+</html>

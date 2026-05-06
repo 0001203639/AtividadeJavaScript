@@ -1,0 +1,10 @@
+<button onclick="trocar()">Trocar cor</button>
+
+<script>
+let cores = ["red","blue","green","purple"];
+let i = 0;
+function trocar() {
+  document.body.style.backgroundColor = cores[i];
+  i = (i + 1) % cores.length;
+}
+</script>

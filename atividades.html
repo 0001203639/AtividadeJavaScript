@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atividades 26 a 35</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    padding: 20px;
+    transition: background-color 0.5s;
+  }
+  h1 {
+    text-align: center;
+    color: #333;
+  }
+  .container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+  }
+  .atividade {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    padding: 20px;
+    width: 250px;
+    text-align: center;
+  }
+  .atividade h3 {
+    margin-top: 0;
+    font-size: 18px;
+    color: #555;
+  }
+  button {
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-top: 10px;
+  }
+  button:hover {
+    background-color: #0056b3;
+  }
+  
+  /* Estilos específicos da Atividade 30 (Jogo da Memória) */
+  #jogo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 10px;
+  }
+  .carta {
+    width: 50px;
+    height: 50px;
+    background: gray;
+    display: inline-block;
+    margin: 5px;
+    font-size: 24px;
+    text-align: center;
+    line-height: 50px;
+    cursor: pointer;
+    border-radius: 5px;
+    color: white;
+  }
+  
+  /* Estilos específicos da Atividade 34 */
+  #tempo {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 10px 0;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>Coleção de Atividades (26 a 35)</h1>
+
+<div class="container">
+  
+  <div class="atividade">
+    <h3>26. Número da Sorte</h3>
+    <button onclick="numeroSorte()">Gerar número</button>
+  </div>
+
+  <div class="atividade">
+    <h3>27. Adivinhe o Número</h3>
+    <button onclick="jogarAdivinhacao()">Jogar Adivinhação</button>
+  </div>
+
+  <div class="atividade">
+    <h3>28. Jokenpô</h3>
+    <button onclick="jogarJokenpo()">Jogar Jokenpô</button>
+  </div>
+
+  <div class="atividade">
+    <h3>29. Lançar Dado</h3>
+    <button onclick="rolarDado()">Lançar dado</button>
+  </div>
+
+  <div class="atividade" style="width: 300px;">
+    <h3>30. Jogo da Memória</h3>
+    <div id="jogo"></div>
+  </div>
+
+  <div class="atividade">
+    <h3>31. Calculadora de IMC</h3>
+    <button onclick="calcularIMC()">Calcular IMC</button>
+  </div>
+
+  <div class="atividade">
+    <h3>32. Palíndromo</h3>
+    <button onclick="verificarPalindromo()">Verificar Palavra</button>
+  </div>
+
+  <div class="atividade">
+    <h3>33. Tabuada</h3>
+    <button onclick="tabuada()">Mostrar tabuada</button>
+    <p style="font-size: 12px; color: #777;">(Abre no Console - F12)</p>
+  </div>
+
+  <div class="atividade">
+    <h3>34. Temporizador</h3>
+    <p id="tempo">10</p>
+    <button onclick="iniciarTimer()">Iniciar Timer</button>
+  </div>
+
+  <div class="atividade">
+    <h3>35. Cores Aleatórias</h3>
+    <button onclick="iniciarCores()">Iniciar cores</button>
+  </div>
+
+</div>
+
+<script>
+  // --- Atividade 26 ---
+  function numeroSorte() {
+    let num = Math.floor(Math.random() * 100) + 1;
+    alert("Seu número da sorte é: " + num);
+  }
+
+  // --- Atividade 27 ---
+  function jogarAdivinhacao() {
+    let secreto = Math.floor(Math.random() * 10) + 1;
+    let palpite = prompt("Adivinhe o número (1 a 10):");
+
+    if (palpite == secreto) {
+      alert("Acertou!");
+    } else {
+      alert("Errou! O número era " + secreto);
+    }
+  }
+
+  // --- Atividade 28 ---
+  function jogarJokenpo() {
+    let opcoes = ["pedra", "papel", "tesoura"];
+    let pc = opcoes[Math.floor(Math.random() * 3)];
+    let user = prompt("Escolha: pedra, papel ou tesoura");
+
+    if (user === pc) {
+      alert("Empate! PC escolheu " + pc);
+    } else if (
+      (user === "pedra" && pc === "tesoura") ||
+      (user === "papel" && pc === "pedra") ||
+      (user === "tesoura" && pc === "papel")
+    ) {
+      alert("Você venceu! PC escolheu " + pc);
+    } else {
+      alert("Você perdeu! PC escolheu " + pc);
+    }
+  }
+
+  // --- Atividade 29 ---
+  function rolarDado() {
+    let dado = Math.floor(Math.random() * 6) + 1;
+    alert("Você tirou: " + dado);
+  }
+
+  // --- Atividade 30 ---
+  let valoresMemoria = ["克","克","轟","轟"];
+  valoresMemoria.sort(() => Math.random() - 0.5);
+
+  let primeira = null;
+  let bloqueio = false;
+
+  function criarJogo() {
+    let jogo = document.getElementById("jogo");
+    jogo.innerHTML = ''; // Limpa o jogo caso seja recriado
+
+    valoresMemoria.forEach((v, i) => {
+      let div = document.createElement("div");
+      div.className = "carta";
+      div.dataset.valor = v;
+      div.dataset.index = i;
+      div.innerText = "?";
+
+      div.onclick = () => virar(div);
+      jogo.appendChild(div);
+    });
+  }
+
+  function virar(carta) {
+    if (bloqueio || carta.innerText !== "?") return;
+
+    carta.innerText = carta.dataset.valor;
+
+    if (!primeira) {
+      primeira = carta;
+    } else {
+      if (primeira.dataset.valor === carta.dataset.valor) {
+        primeira = null;
+      } else {
+        bloqueio = true;
+        setTimeout(() => {
+          carta.innerText = "?";
+          primeira.innerText = "?";
+          primeira = null;
+          bloqueio = false;
+        }, 1000);
+      }
+    }
+  }
+
+  // Inicia o jogo da memória ao carregar a página
+  criarJogo();
+
+  // --- Atividade 31 ---
+  function calcularIMC() {
+    let peso = parseFloat(prompt("Digite seu peso (kg):"));
+    let altura = parseFloat(prompt("Digite sua altura (m):"));
+
+    let imc = peso / (altura * altura);
+    let resultado = "";
+
+    if (imc < 18.5) resultado = "Abaixo do peso";
+    else if (imc < 25) resultado = "Peso normal";
+    else if (imc < 30) resultado = "Sobrepeso";
+    else resultado = "Obesidade";
+
+    alert("IMC: " + imc.toFixed(2) + " - " + resultado);
+  }
+
+  // --- Atividade 32 ---
+  function verificarPalindromo() {
+    let palavra = prompt("Digite uma palavra:");
+    if(!palavra) return;
+    
+    let invertida = palavra.split("").reverse().join("");
+
+    if (palavra.toLowerCase() === invertida.toLowerCase()) {
+      alert("É um palíndromo!");
+    } else {
+      alert("Não é um palíndromo.");
+    }
+  }
+
+  // --- Atividade 33 ---
+  function tabuada() {
+    let num = prompt("Digite um número:");
+    if(!num) return;
+
+    console.clear();
+    console.log("Tabuada do " + num + ":");
+    for (let i = 1; i <= 10; i++) {
+      console.log(num + " x " + i + " = " + (num * i));
+    }
+
+    alert("Tabuada exibida no console (F12)");
+  }
+
+  // --- Atividade 34 ---
+  let intervaloTimer;
+  function iniciarTimer() {
+    clearInterval(intervaloTimer); // Previne múltiplos cliques
+    let t = 10;
+    document.getElementById("tempo").innerText = t;
+
+    intervaloTimer = setInterval(() => {
+      t--;
+      document.getElementById("tempo").innerText = t;
+
+      if (t < 0) {
+        clearInterval(intervaloTimer);
+        document.getElementById("tempo").innerText = 10; // Reseta o texto
+        alert("Tempo acabou!");
+      }
+    }, 1000);
+  }
+
+  // --- Atividade 35 ---
+  let intervaloCores;
+
+  function gerarCor() {
+    let cor = "#" + Math.floor(Math.random() * 16777215)
+      .toString(16)
+      .padStart(6, "0"); 
+    return cor;
+  }
+
+  function iniciarCores() {
+    if (intervaloCores) return; // Impede que crie vários intervalos ao clicar várias vezes
+
+    intervaloCores = setInterval(() => {
+      document.body.style.backgroundColor = gerarCor();
+    }, 5000);
+    
+    alert("A cor de fundo mudará a cada 5 segundos!");
+  }
+</script>
+
+</body>
+</html>

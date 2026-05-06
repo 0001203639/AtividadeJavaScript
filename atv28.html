@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<button onclick="jogar()">Jogar</button>
+
+<script>
+function jogar() {
+  let opcoes = ["pedra", "papel", "tesoura"];
+  let pc = opcoes[Math.floor(Math.random() * 3)];
+  let user = prompt("Escolha: pedra, papel ou tesoura");
+
+  if (user === pc) {
+    alert("Empate! PC escolheu " + pc);
+  } else if (
+    (user === "pedra" && pc === "tesoura") ||
+    (user === "papel" && pc === "pedra") ||
+    (user === "tesoura" && pc === "papel")
+  ) {
+    alert("Você venceu! PC escolheu " + pc);
+  } else {
+    alert("Você perdeu! PC escolheu " + pc);
+  }
+}
+</script>
+
+</body>
+</html>

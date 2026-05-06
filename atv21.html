@@ -1,0 +1,14 @@
+<form onsubmit="return validar()">
+<input id="nome" placeholder="Nome">
+<input id="email" placeholder="Email">
+<button>Enviar</button>
+</form>
+
+<script>
+function validar() {
+  if (!nome.value || !email.value) {
+    alert("Preencha tudo!");
+    return false;
+  }
+}
+</script>

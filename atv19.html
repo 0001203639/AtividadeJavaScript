@@ -1,0 +1,9 @@
+<p id="texto">Texto com sombra</p>
+
+<script>
+document.addEventListener("mousemove", e => {
+  let x = e.clientX/10;
+  let y = e.clientY/10;
+  document.getElementById("texto").style.textShadow = `${x}px ${y}px 5px gray`;
+});
+</script>

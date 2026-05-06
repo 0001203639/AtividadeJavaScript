@@ -1,0 +1,9 @@
+<div id="box" onclick="diminuir()" style="width:100px;height:100px;background:red;"></div>
+
+<script>
+function diminuir() {
+  let box = document.getElementById("box");
+  box.style.width = box.offsetWidth - 10 + "px";
+  box.style.height = box.offsetHeight - 10 + "px";
+}
+</script>
